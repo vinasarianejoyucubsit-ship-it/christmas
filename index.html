@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nidoy Christmas Party 2026</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+ margin:0;background:linear-gradient(135deg,#061327,#10294a,#07172d);
+ color:#f5f2eb;font-family:Georgia,serif;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snowflake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+header{text-align:center;padding:55px 15px 35px}
+header h1{
+ color:#f3d69b;font-size:clamp(30px,7vw,55px);
+ letter-spacing:3px;text-shadow:0 0 20px #d6b36a;
+}
+header p{color:#d6e4f5;font-size:17px}
+nav{
+ position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;
+ justify-content:center;gap:9px;padding:14px;background:#061327ed;
+ border-bottom:1px solid #c4a66c;
+}
+nav a{
+ text-decoration:none;color:#f4dca8;border:1px solid #a98d5c;
+ border-radius:30px;padding:12px 15px;font-size:15px;
+}
+nav a:hover{background:#d9bb7c;color:#07172d}
+main{position:relative;z-index:2}
+section{
+ max-width:950px;margin:28px auto;padding:30px 20px;
+ background:linear-gradient(145deg,#142e4d,#091a32);
+ border:1px solid #a98d5c;border-radius:20px;
+ box-shadow:0 10px 30px #0005;
+}
+h2{text-align:center;color:#f3d69b;font-size:27px}
+h3{color:#f3d69b}
+p{line-height:1.7}
+.center{text-align:center}
+.gold{color:#f3d69b}
+.sub{text-align:center;color:#c9d9e9}
+.card{
+ padding:18px;margin:13px 0;border-radius:15px;
+ background:#ffffff0c;border:1px solid #ffffff25;
+}
+button{
+ background:linear-gradient(135deg,#f2d79e,#bd9855);
+ color:#101e31;border:0;border-radius:30px;
+ padding:13px 20px;font-size:15px;font-weight:bold;
+ cursor:pointer;margin:6px;transition:.2s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 5px 18px #d9bb7c55}
+button:disabled{opacity:.6}
+.choice{display:block;width:100%;margin:9px 0;text-align:left}
+input,textarea{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #c4a66c;background:#f7f4ed;color:#15243a;
+ font-size:16px;margin:8px 0;
+}
+#giftScreen{
+ position:fixed;inset:0;z-index:30;
+ background:radial-gradient(circle,#1b416b,#061327 75%);
+ display:flex;justify-content:center;align-items:center;
+ text-align:center;padding:20px;
+}
+#giftBox{font-size:105px;animation:shake 1s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+#giftScreen h1{color:#f3d69b;letter-spacing:2px}
+#giftScreen button{font-size:17px;padding:16px 25px}
+#giftCount{font-size:30px;color:#f3d69b;font-weight:bold}
+#musicStatus{font-size:13px;color:#cbd9e9}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bingoCell{min-height:85px;margin:0;border-radius:12px;font-size:13px;padding:8px}
+.bingoCell.marked{background:#244e75;color:white;outline:2px solid #f3d69b}
+#quizTimer{font-size:24px;color:#f3d69b}
+#wheel{
+ width:190px;height:190px;border-radius:50%;
+ margin:20px auto;background:conic-gradient(#d9bb7c 0 45deg,#173d64 45deg 90deg,#c9a665 90deg 135deg,#173d64 135deg 180deg,#d9bb7c 180deg 225deg,#173d64 225deg 270deg,#c9a665 270deg 315deg,#173d64 315deg);
+ border:7px solid #f0d49b;box-shadow:0 0 25px #d9bb7c55;
+ display:flex;align-items:center;justify-content:center;
+ font-size:25px;color:white;transition:transform 2.5s cubic-bezier(.15,.8,.2,1);
+}
+#santa{
+ position:fixed;bottom:13px;right:13px;z-index:10;
+ background:#112c4b;border:1px solid #d9bb7c;
+ border-radius:50%;padding:13px;font-size:30px;cursor:pointer;
+}
+#santa:hover{transform:scale(1.1)}
+#toast{
+ position:fixed;z-index:40;top:18px;left:50%;transform:translateX(-50%);
+ background:#f3d69b;color:#10213a;padding:13px 20px;
+ border-radius:25px;font-weight:bold;display:none;text-align:center;
+ max-width:90%;
+}
+#confetti{position:fixed;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+.confettiPiece{position:absolute;top:-15px;width:9px;height:14px;animation:confettiFall 3s linear forwards}
+@keyframes confettiFall{to{transform:translateY(110vh) rotate(800deg);opacity:0}}
+#finale{
+ display:none;position:fixed;inset:0;z-index:50;
+ background:radial-gradient(circle,#183c62,#040d1c 80%);
+ align-items:center;justify-content:center;text-align:center;
+ padding:20px;overflow:auto;
+}
+#finale h1{font-size:clamp(30px,8vw,55px);color:#f3d69b;text-shadow:0 0 25px #e3c17c}
+#finalCountdown{font-size:75px;color:#fff}
+footer{text-align:center;padding:35px;color:#f3d69b}
+@media(max-width:550px){
+ section{margin:18px 10px;padding:23px 15px}
+ nav a{font-size:13px;padding:10px}
+ .bingoCell{font-size:11px;min-height:72px}
+}
+</style>
+</head>
+
+<body>
+<div id="snow"></div>
+<div id="confetti"></div>
+<div id="toast"></div>
+
+<audio id="bgMusic" src="jingle.mp3" loop preload="auto"></audio>
+
+<div id="giftScreen">
+ <div>
+  <p class="gold">A SPECIAL INVITATION FOR YOU</p>
+  <div id="giftBox">🎁</div>
+  <h1>NIDOY CHRISTMAS PARTY</h1>
+  <p>May surprise kami para sa'yo!</p>
+  <button id="openGift" onclick="openInvitation()">OPEN YOUR INVITATION</button>
+  <div id="giftCount"></div>
+  <p id="musicStatus">Turn up your volume!</p>
+ </div>
+</div>
+
+<div id="mainContent" style="display:none">
+<header id="home">
+ <p class="gold">YOU ARE INVITED TO</p>
+ <h1>NIDOY CHRISTMAS PARTY</h1>
+ <p>Let's celebrate the season of love, laughter, and togetherness!</p>
+ <p class="gold">December 24, 2026 · 5:00 PM</p>
+</header>
+
+<nav>
+ <a href="#home">HOME</a>
+ <a href="#details">PARTY DETAILS</a>
+ <a href="#dresscode">DRESS CODE</a>
+ <a href="#checklist">CHECKLIST</a>
+ <a href="#bingo">BINGO</a>
+ <a href="#quiz">QUIZ</a>
+ <a href="#luckydraw">LUCKY DRAW</a>
+ <a href="#wheelgame">DARE WHEEL</a>
+ <a href="#songgame">SONG GAME</a>
+ <a href="#wishes">WISH WALL</a>
+</nav>
+
+<main>
+<section>
+ <h2>Welcome, Nidoy Family!</h2>
+ <p class="center gold">Ready na ba kayong mag-enjoy?</p>
+ <p class="center">This Christmas, kalimutan muna natin ang stress. Enjoy lang, tawanan, kwentuhan, games, at siyempre... pagkain! Hahaha!</p>
+ <p class="center">Kaya ihanda na ang inyong best smile at Christmas energy!</p>
+ <div class="center"><button onclick="celebrate('WELCOME TO THE PARTY!')">LET'S START THE PARTY!</button></div>
+</section>
+
+<section id="details">
+ <h2>Party Details</h2>
+ <div class="card center"><h3>DATE</h3><p>December 24, 2026</p></div>
+ <div class="card center"><h3>TIME</h3><p>5PM</p></div>
+ <div class="card center"><h3>VENUE</h3><p>San Jose, Urdaneta City, Pangasinan</p></div>
+ <p class="center gold">See you there! Huwag magpapahuli, baka maubusan ng pagkain!</p>
+</section>
+
+<section id="dresscode">
+ <h2>Dress Code: BLUE</h2>
+ <p class="center">Blue ang theme natin this Christmas! Kaya make sure na may blue sa outfit mo.</p>
+ <div class="grid3">
+  <div class="card center"><h3>NAVY</h3><div style="height:45px;background:#071b38;border-radius:9px"></div></div>
+  <div class="card center"><h3>ROYAL</h3><div style="height:45px;background:#1647a3;border-radius:9px"></div></div>
+  <div class="card center"><h3>SKY</h3><div style="height:45px;background:#77bde9;border-radius:9px"></div></div>
+ </div>
+ <div class="card center"><h3>ICE BLUE</h3><div style="height:45px;background:#d8eef5;border-radius:9px"></div></div>
+ <p class="center gold">Any shade of blue is welcome!</p>
+</section>
+
+<section id="checklist">
+ <h2>Party Ready Checklist</h2>
+ <p class="center">Check mo kung ready ka na. Walang daya ha! Hahaha!</p>
+ <div class="card">
+  <label><input type="checkbox"> May blue outfit na ako.</label>
+  <label><input type="checkbox"> Ready na akong makipag-bonding.</label>
+  <label><input type="checkbox"> May energy na akong sumali sa games.</label>
+  <label><input type="checkbox"> Ready na akong kumain.</label>
+  <label><input type="checkbox"> Ready na akong makipag-picture.</label>
+  <label><input type="checkbox"> Nasa Christmas mood na ako!</label>
+ </div>
+ <p class="center gold">Complete na? Aba, party-ready ka na!</p>
+</section>
+
+<section id="bingo">
+ <h2>CHRISTMAS BINGO</h2>
+ <p class="center">Tap mo ang mga boxes na makikita o maririnig mo sa Christmas party!</p>
+ <div class="grid3" id="bingoGrid"></div>
+ <p class="center gold" id="bingoResult">Complete a row, column, or diagonal to win!</p>
+ <div class="center"><button onclick="newBingo()">NEW BINGO CARD</button></div>
+</section>
+
+<section id="quiz">
+ <h2>THE CHRISTMAS QUIZ</h2>
+ <p class="center">Tingnan natin kung Christmas expert ka talaga. Bawal mag-Google! Hahaha!</p>
+ <div class="card center">
+  <p id="quizNumber" class="gold"></p>
+  <div id="quizTimer">15</div>
+  <h3 id="question"></h3>
+  <div id="answers"></div>
+  <p id="quizMessage" class="gold"></p>
+  <p id="score">Score: 0</p>
+  <button id="nextQuestion" onclick="nextQuestion()" disabled>NEXT QUESTION</button>
+ </div>
+</section>
+
+<section id="luckydraw">
+ <h2>LUCKY DRAW CHALLENGE</h2>
+ <p class="center">Sino kaya ang mapipili ng tadhana? Hahaha!</p>
+ <div class="card center">
+  <p class="gold">YOUR RANDOM CHALLENGE</p>
+  <h3 id="challenge">Ready ka na ba?</h3>
+  <button onclick="drawChallenge()">DRAW MY CHALLENGE</button>
+ </div>
+</section>
+
+<section id="wheelgame">
+ <h2>THE CHRISTMAS DARE WHEEL</h2>
+ <p class="center">Paikutin ang wheel at gawin ang challenge na mapupunta sa'yo!</p>
+ <div id="wheel">SPIN!</div>
+ <div class="center"><button id="spinButton" onclick="spinWheel()">SPIN THE WHEEL!</button></div>
+ <div class="card center"><h3 id="wheelResult">Good luck! Walang atrasan! Hahaha!</h3></div>
+</section>
+
+<section id="songgame">
+ <h2>GUESS THE CHRISTMAS SONG</h2>
+ <p class="center">Complete the lyrics! Piliin ang tamang next line.</p>
+ <div class="card center">
+  <p class="gold" id="songProgress"></p>
+  <h3 id="songQuestion"></h3>
+  <div id="songAnswers"></div>
+  <p id="songMessage" class="gold"></p>
+  <button onclick="nextSong()" id="songNext" disabled>NEXT SONG</button>
+ </div>
+</section>
+
+<section id="wishes">
+ <h2>CHRISTMAS WISH WALL</h2>
+ <p class="center">Anong wish mo ngayong Christmas? Kahit simple lang, share mo naman!</p>
+ <textarea id="wishInput" rows="3" placeholder="Type your Christmas wish here..."></textarea>
+ <div class="center"><button onclick="postWish()">POST MY WISH</button></div>
+ <div id="wishList"></div>
+</section>
+
+<section class="center">
+ <h2>ONE LAST THING...</h2>
+ <p>Akala mo tapos na? Huwag muna umalis!</p>
+ <p class="gold">May final surprise pa tayo para sa Nidoy Family.</p>
+ <button onclick="startFinale()">UNLOCK THE GRAND FINALE</button>
+</section>
+</main>
+
+<footer>
+ <p>Made with love for</p>
+ <h2>NIDOY FAMILY</h2>
+ <p>December 24, 2026</p>
+</footer>
+</div>
+
+<div id="santa" onclick="santaSurprise()" title="Click Santa">🎅</div>
+
+<div id="finale">
+ <div>
+  <p class="gold">THE NIDOY FAMILY CHRISTMAS CELEBRATION</p>
+  <h1 id="finalTitle">WAIT FOR IT...</h1>
+  <div id="finalCountdown">3</div>
+  <p id="finalMessage">Get ready!</p>
+  <div id="finalButtons" style="display:none">
+   <h1>MERRY CHRISTMAS!</h1>
+   <p class="gold">May this season bring us more love, laughter, and unforgettable memories.</p>
+   <h2>NIDOY FAMILY</h2>
+   <p>Thank you for being part of this celebration!</p>
+   <button onclick="finalSurprise()">ONE LAST SURPRISE!</button>
+   <button onclick="closeFinale()">BACK TO THE PARTY</button>
+  </div>
+ </div>
+</div>
+
+<script>
+const music=document.getElementById("bgMusic");
+let opening=false;
+
+function openInvitation(){
+ if(opening)return;
+ opening=true;
+ let n=3;
+ const count=document.getElementById("giftCount");
+ const btn=document.getElementById("openGift");
+ btn.disabled=true;
+ music.volume=.65;
+ music.play().catch(()=>document.getElementById("musicStatus").textContent="If music doesn't start, check that jingle.mp3 is beside index.html.");
+ count.textContent=n;
+ const timer=setInterval(()=>{
+  n--;
+  if(n>0)count.textContent=n;
+  else{
+   clearInterval(timer);
+   count.textContent="SURPRISE!";
+   document.getElementById("giftBox").textContent="🎉";
+   setTimeout(()=>{
+    document.getElementById("giftScreen").style.display="none";
+    document.getElementById("mainContent").style.display="block";
+    celebrate("WELCOME, NIDOY FAMILY!");
+   },900);
+  }
+ },900);
+}
+
+function toast(message){
+ const t=document.getElementById("toast");
+ t.textContent=message;t.style.display="block";
+ setTimeout(()=>t.style.display="none",2600);
+}
+function celebrate(message){
+ toast(message);
+ const area=document.getElementById("confetti");
+ for(let i=0;i<75;i++){
+  let p=document.createElement("div");
+  p.className="confettiPiece";
+  p.style.left=Math.random()*100+"%";
+  p.style.background=["#f3d69b","#fff","#7fb8e8","#d7e9f7"][i%4];
+  p.style.animationDelay=Math.random()*1.2+"s";
+  area.appendChild(p);
+  setTimeout(()=>p.remove(),4200);
+ }
+}
+for(let i=0;i<35;i++){
+ let s=document.createElement("span");
+ s.className="snowflake";s.textContent="❄";
+ s.style.left=Math.random()*100+"%";
+ s.style.animationDuration=(6+Math.random()*9)+"s";
+ s.style.animationDelay=Math.random()*8+"s";
+ s.style.fontSize=(10+Math.random()*16)+"px";
+ document.getElementById("snow").appendChild(s);
+}
+function santaSurprise(){
+ const lines=[
+ "HO HO HO! May regalo ba kayo sa akin? Hahaha!",
+ "Santa says: Be nice... lalo na kapag may pagkain!",
+ "Merry Christmas! Sana all may gift!",
+ "Hoy! Bawal magtago ng pagkain sa bag! Hahaha!"
+ ];
+ toast(lines[Math.floor(Math.random()*lines.length)]);
+ celebrate("HO HO HO!");
+}
+
+const bingoItems=["Christmas Tree","Santa","Gift","Christmas Lights","Red Ribbon","Family Photo","Cake","Christmas Song","Someone Dancing"];
+function newBingo(){
+ let items=[...bingoItems].sort(()=>Math.random()-.5);
+ const grid=document.getElementById("bingoGrid");
+ grid.innerHTML="";
+ items.forEach((item,i)=>{
+  let b=document.createElement("button");
+  b.className="bingoCell";b.textContent=item;
+  b.onclick=()=>{
+   b.classList.toggle("marked");
+   checkBingo();
+  };
+  grid.appendChild(b);
+ });
+ document.getElementById("bingoResult").textContent="Complete a row, column, or diagonal to win!";
+}
+function checkBingo(){
+ let cells=[...document.querySelectorAll(".bingoCell")];
+ let marked=cells.map(b=>b.classList.contains("marked"));
+ let lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ if(lines.some(line=>line.every(i=>marked[i]))){
+  document.getElementById("bingoResult").textContent="BINGO! Ang galing mo naman!";
+  celebrate("BINGO! WINNER!");
+ }
+}
+newBingo();
+
+const questions=[
+ {q:"Sino nga ulit si Santa?",a:["Siya 'yong namimigay ng gifts","Siya 'yong nagluluto","Siya 'yong naglilinis"],c:0},
+ {q:"Anong color nga ulit ng damit ni Santa?",a:["Blue","Red","Green"],c:1},
+ {q:"Ano nga ba nilalagay natin sa taas ng Christmas tree?",a:["Sombrero","Star","Sapatos"],c:1},
+ {q:"Ano ang tawag sa reindeer ni Santa na may red nose?",a:["Rudolph","Bruno","Bingo"],c:0},
+ {q:"Anong date ang Christmas Day?",a:["December 24","December 25","January 1"],c:1},
+ {q:"Ano ang usual na ginagawa natin kapag Christmas?",a:["Nagbibigay ng gifts","Nag-e-exam","Nagpapasukan"],c:0}
+];
+let qi=0,points=0,answered=false,timeLeft=15,timer;
+function showQuestion(){
+ clearInterval(timer);answered=false;timeLeft=15;
+ document.getElementById("quizTimer").textContent=timeLeft;
+ document.getElementById("quizNumber").textContent="QUESTION "+(qi+1)+" OF "+questions.length;
+ document.getElementById("question").textContent=questions[qi].q;
+ document.getElementById("quizMessage").textContent="";
+ document.getElementById("nextQuestion").disabled=true;
+ document.getElementById("answers").innerHTML="";
+ questions[qi].a.forEach((answer,i)=>{
+  let b=document.createElement("button");
+  b.className="choice";b.textContent=answer;
+  b.onclick=()=>checkAnswer(i,b);
+  document.getElementById("answers").appendChild(b);
+ });
+ timer=setInterval(()=>{
+  timeLeft--;
+  document.getElementById("quizTimer").textContent=timeLeft;
+  if(timeLeft<=0){
+   clearInterval(timer);
+   if(!answered){
+    answered=true;
+    document.getElementById("quizMessage").textContent="Time's up! Hala, naunahan ka ng timer!";
+    document.getElementById("nextQuestion").disabled=false;
+    revealAnswer();
+   }
+  }
+ },1000);
+ document.getElementById("score").textContent="Score: "+points;
+}
+function revealAnswer(){
+ [...document.querySelectorAll("#answers button")].forEach((b,i)=>{
+  b.disabled=true;
+  if(i===questions[qi].c)b.style.background="#8dbb9b";
+ });
+}
+function checkAnswer(i){
+ if(answered)return;
+ answered=true;clearInterval(timer);
+ if(i===questions[qi].c){
+  points++;
+  document.getElementById("quizMessage").textContent="Uy, ang galing mo! Tama! 🎉";
+ }else{
+  document.getElementById("quizMessage").textContent="Ay, wrong! Hahaha! Bawi na lang sa next!";
+ }
+ revealAnswer();
+ document.getElementById("score").textContent="Score: "+points;
+ document.getElementById("nextQuestion").disabled=false;
+}
+function nextQuestion(){
+ qi++;
+ if(qi>=questions.length){
+  clearInterval(timer);
+  document.getElementById("question").textContent="QUIZ FINISHED!";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("quizTimer").textContent="DONE!";
+  document.getElementById("quizMessage").textContent="Final score: "+points+" out of "+questions.length+". "+(points>=4?"Wow! Christmas expert ka talaga!":"Okay lang 'yan! Practice pa next Christmas! Hahaha!");
+  document.getElementById("nextQuestion").disabled=true;
+  qi=0;points=0;
+ }else showQuestion();
+}
+showQuestion();
+
+const challenges=[
+ "Kumanta ng isang Christmas song. Kahit sintunado, go lang!",
+ "Magbigay ng Christmas greeting na parang news reporter!",
+ "Sumayaw na parang nanalo sa jackpot!",
+ "Magbigay ng tatlong bagay na gusto mo ngayong Christmas!",
+ "Mag-picture kasama ang pinakamalapit sa'yo!",
+ "Gayahin ang tawa ni Santa!",
+ "Magbigay ng sweet message sa isang family member!",
+ "Mag-pose na parang nasa magazine cover!",
+ "Sabihin ang Merry Christmas sa pinaka-dramatic mong voice!",
+ "Magbigay ng corny Christmas joke!",
+ "Gayahin ang isang taong laging late sa family gathering!",
+ "Maglakad na parang beauty queen sa Christmas party!"
+];
+function drawChallenge(){
+ const result=document.getElementById("challenge");
+ result.textContent="Picking your challenge...";
+ setTimeout(()=>{
+  result.textContent=challenges[Math.floor(Math.random()*challenges.length)];
+  celebrate("YOUR CHALLENGE IS READY!");
+ },500);
+}
+
+const dares=[
+ "Best Santa laugh!","Dance for 10 seconds!","Sing a Christmas song!",
+ "Give someone a compliment!","Make your funniest pose!",
+ "Say Merry Christmas like a robot!","Do your best runway walk!",
+ "Tell a funny family memory!"
+];
+let spinning=false;
+function spinWheel(){
+ if(spinning)return;
+ spinning=true;
+ const wheel=document.getElementById("wheel");
+ document.getElementById("spinButton").disabled=true;
+ wheel.style.transform="rotate(1440deg)";
+ document.getElementById("wheelResult").textContent="And the challenge is...";
+ setTimeout(()=>{
+  wheel.style.transform="rotate(0deg)";
+  const dare=dares[Math.floor(Math.random()*dares.length)];
+  document.getElementById("wheelResult").textContent=dare;
+  spinning=false;
+  document.getElementById("spinButton").disabled=false;
+  celebrate("THE WHEEL HAS SPOKEN!");
+ },2600);
+}
+
+const songs=[
+ {q:"Jingle bells, jingle bells, jingle all the...",a:["Way","Night","Day"],c:0},
+ {q:"We wish you a Merry Christmas and a Happy...",a:["Monday","New Year","Birthday"],c:1},
+ {q:"Last Christmas, I gave you my...",a:["Heart","Gift","Phone"],c:0},
+ {q:"Feliz Navidad, próspero año y...",a:["Amor","Felicidad","Paz"],c:1},
+ {q:"All I want for Christmas is...",a:["Snow","You","Money"],c:1}
+];
+let si=0,songAnswered=false;
+function showSong(){
+ songAnswered=false;
+ document.getElementById("songProgress").textContent="SONG "+(si+1)+" OF "+songs.length;
+ document.getElementById("songQuestion").textContent=songs[si].q;
+ document.getElementById("songMessage").textContent="";
+ document.getElementById("songNext").disabled=true;
+ const area=document.getElementById("songAnswers");area.innerHTML="";
+ songs[si].a.forEach((a,i)=>{
+  let b=document.createElement("button");b.className="choice";b.textContent=a;
+  b.onclick=()=>checkSong(i);
+  area.appendChild(b);
+ });
+}
+function checkSong(i){
+ if(songAnswered)return;
+ songAnswered=true;
+ const correct=i===songs[si].c;
+ document.getElementById("songMessage").textContent=correct?"YES! Tama ang sagot mo! Ang galing!":"Ay, hindi 'yan! Hahaha! Correct answer: "+songs[si].a[songs[si].c];
+ [...document.querySelectorAll("#songAnswers button")].forEach((b,j)=>{
+  b.disabled=true;if(j===songs[si].c)b.style.background="#8dbb9b";
+ });
+ document.getElementById("songNext").disabled=false;
+}
+function nextSong(){
+ if(si===songs.length-1&&songAnswered){
+  document.getElementById("songQuestion").textContent="YOU FINISHED THE SONG CHALLENGE!";
+  document.getElementById("songAnswers").innerHTML="";
+  document.getElementById("songMessage").textContent="Nice try! At least may Christmas spirit!";
+  document.getElementById("songNext").disabled=true;
+  si=0;return;
+ }
+ if(si===songs.length-1&&!songAnswered)return;
+ si++;showSong();
+}
+showSong();
+
+function postWish(){
+ const input=document.getElementById("wishInput");
+ const value=input.value.trim();
+ if(!value){toast("Uy, mag-type ka muna ng wish mo!");return;}
+ const item=document.createElement("div");
+ item.className="card";
+ const wish=document.createElement("p");
+ wish.textContent="“"+value+"”";
+ const label=document.createElement("p");
+ label.className="gold";label.textContent="A Christmas wish from our family";
+ item.append(wish,label);
+ document.getElementById("wishList").prepend(item);
+ input.value="";
+ celebrate("YOUR WISH HAS BEEN ADDED!");
+}
+
+let finaleRunning=false;
+function startFinale(){
+ if(finaleRunning)return;
+ finaleRunning=true;
+ const f=document.getElementById("finale");
+ f.style.display="flex";
+ document.getElementById("finalTitle").textContent="NIDOY FAMILY...";
+ document.getElementById("finalButtons").style.display="none";
+ let n=3;
+ document.getElementById("finalCountdown").textContent=n;
+ document.getElementById("finalMessage").textContent="Get ready for one last surprise!";
+ const t=setInterval(()=>{
+  n--;
+  if(n>0){
+   document.getElementById("finalCountdown").textContent=n;
+  }else{
+   clearInterval(t);
+   document.getElementById("finalCountdown").textContent="🎉";
+   document.getElementById("finalTitle").textContent="MERRY CHRISTMAS!";
+   document.getElementById("finalMessage").textContent="This is what Christmas is all about: FAMILY.";
+   document.getElementById("finalButtons").style.display="block";
+   celebrate("MERRY CHRISTMAS, NIDOY FAMILY!");
+  }
+ },1100);
+}
+function finalSurprise(){
+ celebrate("WE LOVE YOU, NIDOY FAMILY!");
+ document.getElementById("finalMessage").textContent="More memories, more laughter, more blessings, and more Christmas celebrations together!";
+ document.getElementById("finalTitle").textContent="THE BEST GIFT IS FAMILY";
+}
+function closeFinale(){
+ document.getElementById("finale").style.display="none";
+ finaleRunning=false;
+}
+</script>
+</body>
+</html>
